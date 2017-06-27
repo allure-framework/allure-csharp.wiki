@@ -16,7 +16,7 @@ Optional `allureConfig.json` configuration file is expected in test runner worki
 Default values as given in upper config example will be used if no configuration file found.
  
 ## AllureLifecycle
-
+[https://github.com/allure-framework/allure-csharp/blob/master/allure-csharp-commons-v2/Allure.Commons/AllureLifecycle.cs](AllureLifecycle class) provides methods for test engine events processing.
 ### Container Events
 * StartTestContainer
 * UpdateTestContainer
