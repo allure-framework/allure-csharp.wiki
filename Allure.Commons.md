@@ -1,4 +1,4 @@
-# Allure 2 csharp-commons
+# Allure.Commons
 .net standard implementation of [Allure 2 java-commons](https://github.com/allure-framework/allure-java/tree/master/allure-java-commons).
 ## Configuration
 Optional `allureConfig.json` configuration file is expected in test runner working directory with the following content:
@@ -6,12 +6,14 @@ Optional `allureConfig.json` configuration file is expected in test runner worki
 {
   "allure": {
     "directory": "allure-results",
-    "cleanup": false
+    "cleanup": false,
+    "logging": false
   }
 }
 ```
 * directory - allure results folder
 * cleanup - perform results folder cleanup on AllureLifecycle initialization
+* logging - enable logging of AllureLifecycle events using [NLog](http://nlog-project.org)
 
 Default values as given in upper config example will be used if no configuration file found.
 ### Custom configuration properties
@@ -19,6 +21,8 @@ You can add custom configuration properties to `allureConfig.json` and access th
  
 ## AllureLifecycle
 [AllureLifecycle](https://github.com/allure-framework/allure-csharp/blob/master/allure-csharp-commons-v2/Allure.Commons/AllureLifecycle.cs) class provides methods for test engine events processing.
+
+Use `AllureLifecycle.Instance` property to access.
 
 ### Fixture Events
 * StartBeforeFixture
