@@ -1,4 +1,3 @@
-# Allure.Commons
 .net standard implementation of [Allure java-commons](https://github.com/allure-framework/allure-java/tree/master/allure-java-commons).
 ## Configuration
 Optional `allureConfig.json` configuration file is expected in test runner working directory with the following content:
