@@ -1,5 +1,5 @@
 # Allure.Commons
-.net standard implementation of [Allure 2 java-commons](https://github.com/allure-framework/allure-java/tree/master/allure-java-commons).
+.net standard implementation of [Allure java-commons](https://github.com/allure-framework/allure-java/tree/master/allure-java-commons).
 ## Configuration
 Optional `allureConfig.json` configuration file is expected in test runner working directory with the following content:
 ```
@@ -20,7 +20,7 @@ Default values as given in upper config example will be used if no configuration
 You can add custom configuration properties to `allureConfig.json` and access them via `AllureLifecycle.Configuration[key]`
  
 ## AllureLifecycle
-[AllureLifecycle](https://github.com/allure-framework/allure-csharp/blob/master/allure-csharp-commons-v2/Allure.Commons/AllureLifecycle.cs) class provides methods for test engine events processing.
+[AllureLifecycle](https://github.com/allure-framework/allure-csharp/blob/master/Allure.Commons/AllureLifecycle.cs) class provides methods for test engine events processing.
 
 Use `AllureLifecycle.Instance` property to access.
 
