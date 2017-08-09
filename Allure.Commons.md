@@ -5,7 +5,6 @@ Optional `allureConfig.json` configuration file is expected in test runner worki
 {
   "allure": {
     "directory": "allure-results",
-    "cleanup": false,
     "logging": false
   }
 }
@@ -16,7 +15,7 @@ Optional `allureConfig.json` configuration file is expected in test runner worki
 
 Default values as given in upper config example will be used if no configuration file found.
 ### Custom configuration properties
-You can add custom configuration properties to `allureConfig.json` and access them via `AllureLifecycle.Configuration[key]`
+You can add custom configuration properties to `allureConfig.json` and access them via `AllureLifecycle.Instance.Configuration[key]`
  
 ## AllureLifecycle
 [AllureLifecycle](https://github.com/allure-framework/allure-csharp/blob/master/Allure.Commons/AllureLifecycle.cs) class provides methods for test engine events processing.
@@ -32,7 +31,6 @@ Use `AllureLifecycle.Instance` property to access.
 ### Testcase Events
 * StartTestCase
 * UpdateTestCase
-* AddScreenDiff - adds needed artifacts to the current lifecycle test case to be used with [screen-diff-plugin](https://github.com/allure-framework/allure2/tree/master/plugins/screen-diff-plugin)
 * StopTestCase
 * WriteTestCase
 
@@ -43,3 +41,9 @@ Use `AllureLifecycle.Instance` property to access.
 
 ### Attachment Events
 * AddAttachment - adds attachment to the current lifecycle executable item
+* AddScreenDiff - adds needed artifacts to the test case with given uuid to be used with [screen-diff-plugin](https://github.com/allure-framework/allure2/tree/master/plugins/screen-diff-plugin)
+
+### Utility Methods
+* CleanupResultDirectory - can be used in test run setup to clean old result files
+
+## Troubleshooting
