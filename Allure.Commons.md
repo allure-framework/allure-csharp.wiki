@@ -10,7 +10,6 @@ Optional `allureConfig.json` configuration file is expected in test runner worki
 }
 ```
 * directory - allure results folder
-* cleanup - perform results folder cleanup on AllureLifecycle initialization
 * logging - enable logging of AllureLifecycle events using [NLog](http://nlog-project.org)
 
 Default values as given in upper config example will be used if no configuration file found.
