@@ -1,4 +1,6 @@
-Currently supports [SpecFlow](http://specflow.org/) 2.1
+Currently supports [SpecFlow](http://specflow.org/) 2.1 and 2.2.
+
+Please use corresponding NuGet package version.
 ### Installation
 Make sure your test project target framework is 4.6.2 or higher.
 
