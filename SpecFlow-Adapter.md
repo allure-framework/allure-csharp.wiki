@@ -31,8 +31,9 @@ Please read [report structure](https://docs.qameta.io/allure/latest/#_report_str
 
 The plugin uses `allure:grouping` configuration section to parse tags with the regular expression. If the expression contains a group the group will be used as hierarchy level name otherwise entire match will be used. For ex:
 
-`"parentSuite": "^parentSuite:?(.+)"` - the rest of any tag starting with `@parentSuite:` will be used as Parent Suite level name.
-`"parentSuite": "^(ui|api)"` - `@ui` or `@api` tag will be used as Parent Suite level name.
+`^parentSuite:?(.+)` : the rest of any tag starting with `@parentSuite:` will be used as Parent Suite level name.
+
+`^(ui|api)` : `@ui` or `@api` tag will be used as Parent Suite level name.
 
 Check this [config example](https://github.com/allure-framework/allure-csharp/blob/master/Tests.SpecRun/allureConfig.json) as a starting point.
 
@@ -41,12 +42,21 @@ Table arguments in SpecFlow steps can be converted either to step csv-attacments
 With `specflow:stepArguments:convertToParameters` set to `true` the following table arguments will be represented as parameters:
 * one row tables
 * two column tables with the headers matching both `specflow:stepArguments:paramNameRegex` and `specflow:stepArguments:paramValueRegex` regular expressions.
+
 <table>
 <th>SpecFlow</th>
 <th>Allure</th>
 <tr>
-<td></td>
-<td></td>
+<td>
+
+![](https://github.com/allure-framework/allure-csharp/blob/master/img/wiki-step-all.PNG)
+
+</td>
+<td>
+
+![](https://github.com/allure-framework/allure-csharp/blob/master/img/allure-step-all.PNG)
+
+</td>
 </tr>
 </table>
 
