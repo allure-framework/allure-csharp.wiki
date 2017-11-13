@@ -31,7 +31,7 @@ Please read [report structure](https://docs.qameta.io/allure/latest/#_report_str
 
 The plugin uses `allure:grouping` configuration section to parse tags with the regular expression. If the expression contains a group the group will be used as hierarchy level name otherwise entire match will be used. For ex:
 
-`^parentSuite:?(.+)` : the rest of any tag starting with `@parentSuite:` will be used as Parent Suite level name.
+`^mytag.*` : any tag starting with `@mytag` will be used as Parent Suite level name.
 
 `^(ui|api)` : `@ui` or `@api` tag will be used as Parent Suite level name.
 
