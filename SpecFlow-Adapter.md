@@ -60,7 +60,7 @@ With `specflow:stepArguments:convertToParameters` set to `true` the following ta
 </tr>
 </table>
 
-### Attachments
+#### Attachments
 You can add attachments to an Allure report from your step bindings:
 ```csharp
 using Allure.Commons;
