@@ -12,7 +12,7 @@ The plugin can be configured via `allureConfig.json`. Do not forget to copy it i
 ### Features
 #### Grouping
 You can structure your scenarios in 3 Allure hierarchies using feature and scenario tags. 
-Please read [report structure](https://docs.qameta.io/allure/latest/#_report_structure) Allure documentation section for the additional details. Hierarchies consist of the following levels:
+Please read [report structure](https://docs.qameta.io/allure/latest/#_report_structure) Allure documentation section for additional details. Hierarchies consist of the following levels:
 
 **Suites**
 * Parent Suite
@@ -29,7 +29,7 @@ Please read [report structure](https://docs.qameta.io/allure/latest/#_report_str
 * * Class
 * * * Method
 
-The plugin uses `allure:grouping` configuration section to parse tags with the regular expression. If the expression contains a group the group will be used as hierarchy level name otherwise entire match will be used. For ex:
+The plugin uses `allure:grouping` configuration section to parse tags with the regular expression. If the expression contains the group, it will be used as hierarchy level name otherwise entire match will be used. For ex:
 
 `^mytag.*` : any tag starting with `@mytag` will be used for grouping.
 
