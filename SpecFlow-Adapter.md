@@ -29,7 +29,7 @@ Please read [report structure](https://docs.qameta.io/allure/latest/#_report_str
 * * Class
 * * * Method
 
-The plugin uses `allure:grouping` configuration section to parse tags with the regular expression. If the expression contains the group, it will be used as hierarchy level name otherwise entire match will be used. For ex:
+The plugin uses `allure:grouping` configuration section to parse tags with the regular expression. If the expression contains the group, it will be used as hierarchy level name otherwise entire match will be used. E.g:
 
 `^mytag.*` : any tag starting with `@mytag` will be used for grouping.
 
