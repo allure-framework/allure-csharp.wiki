@@ -33,7 +33,7 @@ The plugin uses `allure:grouping` configuration section to parse tags with the r
 
 `^mytag.*` : any tag starting with `@mytag` will be used for grouping.
 
-`^(ui|api)` : `@ui` or `@api` tag will be used for grouping.
+`^type:(ui|api)` : `@ui` or `@api` tags from regex pattern will be used for grouping.
 
 Check this [config example](https://github.com/allure-framework/allure-csharp/blob/master/Tests.SpecRun/allureConfig.json) as a starting point.
 
