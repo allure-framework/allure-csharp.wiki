@@ -31,7 +31,7 @@ Please read [report structure](https://docs.qameta.io/allure/latest/#_report_str
 
 The plugin uses `allure:grouping` configuration section to parse tags with the regular expression. If the expression contains the group, it will be used as hierarchy level name otherwise entire match will be used. E.g:
 
-`^mytag.*` : any tag starting with `@mytag` will be used for grouping.
+`^mytag.*` : any tags starting with `@mytag` will be used for grouping.
 
 `^type:(ui|api)` : `@ui` or `@api` tags from regex pattern will be used for grouping.
 
