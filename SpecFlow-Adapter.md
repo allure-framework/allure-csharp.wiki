@@ -5,10 +5,20 @@ Please use corresponding NuGet package version.
 Make sure your test project target framework is 4.6.2 or higher.
 
 Install the latest version of [Specflow.Allure](https://www.nuget.org/packages/SpecFlow.Allure) nuget package.
+### Configuration
+The plugin can be configured via `allureConfig.json`. **Do not forget to copy it into test output folder.**
+#### If you use NUnit
+Default value for allure.directory in allureConfig.json is "allure-results", default working directory in NUnit 3.* is the working directory of console runner. If you don't want to place allure results into NUnit default working folder please either set absolute path in allure.config or set working directory for NUnit in your test setup, e.g.:
+```
+[OneTimeSetUp]
+public void Init()
+{
+   Environment.CurrentDirectory = Path.GetDirectoryName(GetType().Assembly.Location);
+}
+```
 ### Usage
 Just run your SpecFlow scenarios and find `allure-results` folder ready to generate Allure report.
-#### Configuration
-The plugin can be configured via `allureConfig.json`. Do not forget to copy it into test output folder.
+
 ### Features
 #### Grouping
 You can structure your scenarios in 3 Allure hierarchies using feature and scenario tags. 
