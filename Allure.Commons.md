@@ -1,21 +1,26 @@
-.net standard implementation of [Allure java-commons](https://github.com/allure-framework/allure-java/tree/master/allure-java-commons).
+.Net implementation of [Allure java-commons](https://github.com/allure-framework/allure-java/tree/master/allure-java-commons).
+
+Can be targeted either by .net 4.6.* or .net standard 2.0 projects.
 ## Configuration
-Optional `allureConfig.json` configuration file is expected in test runner working directory with the following content:
+Allure lifecycle reads configuration from `allureConfig.json` file which should be placed to the same location with `Allure.Commons.dll`
+Json configuration is stored in public property `AllureLifeCycle.JsonConfiguration` and can be used to extend configuration by adapters.
+Allure configuration section is used to setup output directory and link patterns, e.g.:
 ```
 {
   "allure": {
     "directory": "allure-results",
-    "logging": false
+    "links": [
+      "https://example.org/{link}",
+      "https://example.org/{issue}",
+      "https://example.org/{tms}"
+    ]
   }
 }
 ```
-* directory - allure results folder
-* logging - enable logging of AllureLifecycle events using [NLog](http://nlog-project.org)
+Link pattern placeholders will be replaced with URL value of corresponding link type, e.g.
 
-Default values as given in upper config example will be used if no configuration file found.
-### Custom configuration properties
-You can add custom configuration properties to `allureConfig.json` and access them via `AllureLifecycle.Instance.Configuration[key]`
- 
+`link(type: "issue", url: "BUG-01") => https://example.org/BUG-01`
+
 ## AllureLifecycle
 [AllureLifecycle](https://github.com/allure-framework/allure-csharp/blob/master/Allure.Commons/AllureLifecycle.cs) class provides methods for test engine events processing.
 
