@@ -67,11 +67,11 @@ You can add links to your scenarios using tags. Tag and link patterns can be con
 ```
 The following scenario
 ```
-@123456 @tms-42 @link:http://example.org 
+@123456 @tms:42 @link:http://example.org 
 Scenario: I do like click on links in Allure report 
 ```
 will have three links in Allure report:
-[123456](https://myissuetracker.org/123456), [tms-42](https://mytestmanagementsystem.org?test=tms-42) and http://example.org 
+[123456](https://myissuetracker.org/123456), [42](https://mytestmanagementsystem.org?test=tms-42) and http://example.org 
 #### Tables conversion
 Table arguments in SpecFlow steps can be converted either to step csv-attacments or step parameters in the Allure report. The conversion is configurable in `specflow:stepArguments` config section.
 With `specflow:stepArguments:convertToParameters` set to `true` the following table arguments will be represented as parameters:
