@@ -8,7 +8,7 @@ Install the latest version of [Specflow.Allure](https://www.nuget.org/packages/S
 The plugin can be configured via `allureConfig.json`. **Do not forget to copy it into test output folder.**
 #### If you use NUnit
 Default value for allure.directory in allureConfig.json is "allure-results", default working directory in NUnit 3.* is the working directory of console runner. If you don't want to place allure results into NUnit default working folder please either set absolute path in allure.config or set working directory for NUnit in your test setup, e.g.:
-```
+``` csharp
 [OneTimeSetUp]
 public void Init()
 {
@@ -48,7 +48,7 @@ Check this [config example](https://github.com/allure-framework/allure-csharp/bl
 
 #### Links
 You can add links to your scenarios using tags. Tag and link patterns can be configured in `allureConfig.json`
-```
+``` json
 {
   "allure": {
     "links": [
@@ -66,7 +66,7 @@ You can add links to your scenarios using tags. Tag and link patterns can be con
 }
 ```
 The following scenario
-```
+``` cucumber
 @123456 @tms:42 @link:http://example.org 
 Scenario: I do like click on links in Allure report 
 ```
