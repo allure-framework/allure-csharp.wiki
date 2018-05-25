@@ -1,8 +1,7 @@
-Currently supports [SpecFlow](http://specflow.org/) 2.1 and 2.2.
-
+Supports [SpecFlow](http://specflow.org/) v2.1 or higher.
 Please use corresponding NuGet package version.
 ### Installation
-Make sure your test project target framework is 4.6.2 or higher.
+Make sure your test project targets .net 4.6.1 or higher.
 
 Install the latest version of [Specflow.Allure](https://www.nuget.org/packages/SpecFlow.Allure) nuget package.
 ### Configuration
@@ -47,6 +46,32 @@ The plugin uses `allure:grouping` configuration section to parse tags with the r
 
 Check this [config example](https://github.com/allure-framework/allure-csharp/blob/master/Tests.SpecRun/allureConfig.json) as a starting point.
 
+#### Links
+You can add links to your scenarios using tags. Tag and link patterns can be configured in `allureConfig.json`
+```
+{
+  "allure": {
+    "links": [
+      "https://myissuetracker.org/{issue}",
+      "https://mytestmanagementsystem.org?test={tms}"
+    ]
+  },
+  "specflow": {
+    "links": {
+      "link": "^link:(.+)",
+      "issue": "^\\d+",
+      "tms": "^tms:(\\d+)"
+    }
+  }
+}
+```
+The following scenario
+```
+@123456 @tms-42 @link:http://example.org 
+Scenario: I do like click on links in Allure report 
+```
+will have three links in Allure report:
+[123456](https://myissuetracker.org/123456), [tms-42](https://mytestmanagementsystem.org?test=tms-42) and http://example.org 
 #### Tables conversion
 Table arguments in SpecFlow steps can be converted either to step csv-attacments or step parameters in the Allure report. The conversion is configurable in `specflow:stepArguments` config section.
 With `specflow:stepArguments:convertToParameters` set to `true` the following table arguments will be represented as parameters:
