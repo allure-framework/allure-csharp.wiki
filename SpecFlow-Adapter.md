@@ -6,6 +6,8 @@ Make sure your test project targets .net 4.6.1 or higher.
 Install the latest version of [Specflow.Allure](https://www.nuget.org/packages/SpecFlow.Allure) nuget package.
 ### Configuration
 The plugin can be configured via `allureConfig.json`. **Do not forget to copy it into test output folder.**
+### Custom host name
+In case if you want to customize host name which is displayed in Allure Timeline section, please configure `allure.title` property in your `allureConfig.json`
 #### If you use NUnit
 Default value for allure.directory in allureConfig.json is "allure-results", default working directory in NUnit 3.* is the working directory of console runner. If you don't want to place allure results into NUnit default working folder please either set absolute path in allure.config or set working directory for NUnit in your test setup, e.g.:
 ``` csharp
