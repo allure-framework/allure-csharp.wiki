@@ -73,7 +73,35 @@ The following scenario
 Scenario: I do like click on links in Allure report 
 ```
 will have three links in Allure report:
-[123456](https://myissuetracker.org/123456), [42](https://mytestmanagementsystem.org?test=tms-42) and http://example.org 
+[123456](https://myissuetracker.org/123456), [42](https://mytestmanagementsystem.org?test=tms-42) and http://example.org. 
+
+In case there are links, which are generated during tests, then they can be added in code via AllureLifecycle:
+``` c#
+AllureLifecycle.UpdateTestCase(testResult.uuid, tc =>
+            {
+                tc.links.Add(new Link()
+                {
+                    name = "Example link",
+                    url = "http://example.com"
+                });
+            });
+```
+This will show for scenario link with Text: Example link; and url: "http://example.com".
+
+#### Severity
+You can add Severity for your scenarios using tags. It can be configured in `allureConfig.json`
+``` json
+ "labels": {
+      "severity": "^(normal|blocker|critical|minor|trivial)"
+    },
+```
+The following scenario
+``` cucumber
+@critical
+Scenario: ....
+```
+will set current scenario severity in Allure report as Blocker
+
 #### Tables conversion
 Table arguments in SpecFlow steps can be converted either to step csv-attacments or step parameters in the Allure report. The conversion is configurable in `specflow:stepArguments` config section.
 With `specflow:stepArguments:convertToParameters` set to `true` the following table arguments will be represented as parameters:
@@ -103,4 +131,7 @@ You can add attachments to an Allure report from your step bindings:
 using Allure.Commons;
 ...
 AllureLifecycle.AddAttachment(path, "Attachment Title");
+// or
+AllureLifecycle.AddAttachment("Attachment Title", "application/txt", "path");
+// where "application/txt" - type of your attachment
 ```
